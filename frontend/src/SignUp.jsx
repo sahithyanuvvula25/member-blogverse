@@ -9,6 +9,8 @@ import { Eye } from 'lucide-react';
 
 import NavBar from "./NavBar"
 const SignUp = () => {
+    const [load,Setload]=useState(false)
+    const [ismodalopen,Setismodalopen]=useState(false)
     const [formdata, Setformdata] = useState({ fullname: "", email: "", password: "", confirmpassword: "" })
     const [showpassword, Setshowpassword] = useState(false);
     const [confirmshowpassword, Setconfirmshowpassword] = useState(false);
@@ -48,6 +50,7 @@ const SignUp = () => {
     const [error, Seterror] = useState("")
     const [success, Setsuccess] = useState("")
     const handlesubmit = (event) => {
+        Setload(true)
        let newerrors={}
        if(!formdata.fullname)
        {
@@ -72,10 +75,16 @@ const SignUp = () => {
        if(Object.keys(newerrors).length>0)
        {
         Seterrors(newerrors)
+        Setload(false)
        }
        else{
+        //settimeout(function,time)
+       setTimeout(()=> {
         Setsuccess("your account is created successfully")
         Setformdata(({ fullname: "", email: "", password: "", confirmpassword: "" }))
+        Setismodalopen (true)
+        Setload(false)
+     },5000)
        }
         event.preventDefault()
         // if (!formdata.fullname || !formdata.email || !formdata.password || !formdata.confirmpassword) {
@@ -133,7 +142,7 @@ const SignUp = () => {
                 </div>
                 {/* {error && <p className="text-red-500">{error}</p>}
                 {success && <p className="text-green-500">{success}</p>} */}
-                <button type="submit" className="bg-purple-700 flex  gap-3 border-15   text-white font-semibold  ga"><UserRound className="text-white" /> <p>Create account </p></button>
+                <button type="submit" className="bg-purple-700 flex  gap-3 border-15   text-white font-semibold  ga"><UserRound className="text-white" /> <p>{load ? "creating..." : "create account"} </p></button>
                 <div className=" border-gray-400 flex gap-4">
                     <p className=" text-gray-700 font-semibold">
                         Already have an account?
@@ -144,6 +153,17 @@ const SignUp = () => {
                 </div>
                 <button className="font-semibold bg-gray-200  border hover:bg-blue-200 w-[40%] rounded-1 cursor-pointer">back to home</button>
             </form>
+           { ismodalopen && <div className="fixed flex justify-center items-center h-dvh  w-dvw">
+                <div className="absolute h-dvh w-dvw bg-black opacity-50 ">
+
+                </div>
+                <div className="p-6  border h-[10%] w-[35%] bg-white z-10  gap-5 rounded-2xl">
+                    <p className="text-2xl font-bold"> Hello </p>
+                    <p>your account has completed suucesfully</p>
+                    <Link to ="/SignIn" className="bg-blue-600 "> login</Link>
+                    <button onClick={()=>Setismodalopen(false)} className=" bg-gray-500">close</button>  
+                </div>
+            </div>}
         </div>
     )
 }
